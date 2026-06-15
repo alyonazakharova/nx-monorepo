@@ -1,0 +1,22 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        "outDir": "dist",
+        "types": ["node"],
+        "rootDir": "src",
+        "tsBuildInfoFile": "dist/tsconfig.app.tsbuildinfo",
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "target": "es2021",
+        "paths": {
+            "@project/contract": ["../../libs/contract/src/index.ts"]
+        }
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": [],
+    "references": [
+        {
+            "path": "../../libs/contract/tsconfig.lib.json"
+        }
+    ]
+}

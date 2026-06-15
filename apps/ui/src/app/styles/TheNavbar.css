@@ -1,0 +1,71 @@
+/* Logo hover effect */
+.logo-link {
+    display: inline-block;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.logo-link:hover {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+
+/* Minimalistic nav links */
+.nav-link-minimal {
+    position: relative;
+    color: #9ca3af !important;
+    font-weight: 500;
+    padding: 0.5rem 1.25rem !important;
+    border-radius: 8px;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+/* Animated underline */
+.nav-link-minimal::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* Hover state - color change and underline appears */
+.nav-link-minimal:hover {
+    color: #e5e7eb !important;
+}
+
+.nav-link-minimal:hover::after {
+    width: 70%;
+}
+
+/* Active state - color and underline */
+.nav-link-minimal.active {
+    color: #fff !important;
+}
+
+.nav-link-minimal.active::after {
+    width: 70%;
+}
+
+/* Logout button hover */
+.logout-btn {
+    color: #e5e7eb !important;
+    background-color: transparent !important;
+}
+
+.logout-btn:hover {
+    transform: translateY(-1px);
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: #667eea !important;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    color: #fff !important;
+}
+
+.logout-btn:active {
+    transform: translateY(0);
+}

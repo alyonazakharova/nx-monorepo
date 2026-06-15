@@ -1,0 +1,14 @@
+/* You can add global styles to this file, and also import other style files */
+/* body {
+    background-color: rgb(220, 213, 213);
+} */
+
+body {
+  color: #ffffff;
+  background-color: #5e6a7c; /* Optional: dark background */
+}
+
+/* Ensure all text elements inherit white color */
+* {
+  color: inherit;
+}

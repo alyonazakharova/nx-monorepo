@@ -30,21 +30,16 @@ Open [the app](http://localhost:4200) or [the Swagger API docs](http://localhost
 
 Press Ctrl+C in both terminals to stop the apps. Run `docker compose -f docker-compose.local.yml down` to stop MongoDB and keep its data.
 
-## Create the first user and log in
+## Create the first admin and log in
 
-A fresh database has no default account. With the API running, create a local administrator once.
+With MongoDB running and `.env` configured, run this from the repository root in a separate terminal. The command writes directly to the database selected by `MONGO_URI` and does not require the API to be running.
 
-1. Open [Swagger](http://localhost:8080/swagger), expand **POST /users**, and click **Try it out**.
-2. Replace the example values below with your lowercase email and a unique local password. Use 6–100 characters with uppercase and lowercase letters, a digit, and a symbol from `@$!%*?&`.
+```sh
+npm run create-admin
+```
 
-   ```json
-   {
-     "username": "dev@example.com",
-     "password": "ChangeMe42!"
-   }
-   ```
+Enter a lowercase email and a password when prompted. The password is hidden. Use 6–100 characters with uppercase and lowercase letters, a digit, and a symbol from `@$!%*?&`. An existing account with the same email will be left unchanged.
 
-3. Click **Execute**. A **201** response confirms creation.
-4. Open [the login page](http://localhost:4200/login). Enter the same email in **Логин** and password in **Пароль**, then click **Войти**.
+With the API and frontend running, open [the login page](http://localhost:4200/login). Enter the email in **Логин** and the password in **Пароль**, then click **Войти**.
 
-**Local development only.** Anyone who can reach `POST /users` can create an administrator, even after the first account exists. Keep the API private.
+Only signed-in administrators can create additional admins through `POST /users`.

@@ -30,7 +30,7 @@ export class AuthService {
         const tokens = await this.tokenService.generateTokens({
             sub: user._id.toString(),
             username: user.login,
-            role: 'admin', // TODO: add role to user and return real role here
+            role: user.role,
         });
 
         await this.updateRefreshTokenHash(user.id, tokens.refreshToken);
@@ -78,7 +78,7 @@ export class AuthService {
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { iat, exp, ...cleanPayload } = userInfo;
-        const tokens = await this.tokenService.generateTokens(cleanPayload);
+        const tokens = await this.tokenService.generateTokens({ ...cleanPayload, role: user.role });
         await this.updateRefreshTokenHash(userId, tokens.refreshToken);
         return tokens;
     }

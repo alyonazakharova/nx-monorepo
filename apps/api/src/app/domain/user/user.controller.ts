@@ -1,7 +1,9 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, ForbiddenException, Get, HttpCode, HttpStatus, Param, Patch, Post } from '@nestjs/common';
 import {
     ApiBadRequestResponse,
     ApiBody,
+    ApiForbiddenResponse,
+    ApiUnauthorizedResponse,
     ApiCreatedResponse,
     ApiNoContentResponse,
     ApiNotFoundResponse,
@@ -11,7 +13,8 @@ import {
 import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UserDto } from './dto';
-import { Public } from '../auth/decorators';
+import { UserRole } from '@project/contract';
+import { CurrentUser } from '../auth/decorators';
 import { UserMapper } from './user.mapper';
 
 @Controller('users')
@@ -28,12 +31,18 @@ export class UserController {
         return users.map((user) => this.mapper.toResponseDto(user));
     }
 
-    @Public()
     @Post()
+    @ApiUnauthorizedResponse({ description: 'Login required' })
+    @ApiForbiddenResponse({ description: 'Administrator access required' })
     @ApiBody({ type: CreateUserDto })
     @ApiCreatedResponse({ type: UserDto })
     @ApiBadRequestResponse({ description: 'User with such username already exists' })
-    public async create(@Body() createUserDto: CreateUserDto): Promise<UserDto> {
+    public async create(@CurrentUser('sub') id: string, @Body() createUserDto: CreateUserDto): Promise<UserDto> {
+        const caller = await this.userService.findUserById(id);
+        if (caller?.role !== UserRole.ADMIN) {
+            throw new ForbiddenException('Administrator access required');
+        }
+
         const user = await this.userService.createUser(createUserDto);
         return this.mapper.toResponseDto(user);
     }

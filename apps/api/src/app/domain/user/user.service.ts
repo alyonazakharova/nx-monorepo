@@ -4,12 +4,10 @@ import { UserRepository } from './repository/user.repository';
 import { CreateUserDto } from './dto';
 import { User } from './schemas/user.schema';
 import { UserMapper } from './user.mapper';
-import { PinoLogger } from 'nestjs-pino';
 
 @Injectable()
 export class UserService {
     public constructor(
-        private readonly logger: PinoLogger,
         private readonly userRepository: UserRepository,
         private readonly mapper: UserMapper,
     ) {}
@@ -21,7 +19,6 @@ export class UserService {
         }
         const hashedPassword = bcrypt.hashSync(createDto.password, 10);
         const userData = this.mapper.toCreateData(createDto, hashedPassword);
-        this.logger.info(userData, `User data`);
         return await this.userRepository.insert(userData);
     }
 

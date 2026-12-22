@@ -1,5 +1,5 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { Request } from 'src/app/domain/auth/express';
+import type { Request } from 'express';
 
 import { UserTokenData } from '../interfaces';
 
